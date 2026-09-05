@@ -12,10 +12,8 @@ export const cartSlice = createSlice({
             state.cart = action.payload
         },
         addToCart: (state, action) => {
-
-
-            state.cart = [...state.cart, { ...action.payload, quantity: 1 }];
-
+            const quantity = action.payload.quantity > 0 ? action.payload.quantity : 1;
+            state.cart = [...state.cart, { ...action.payload, quantity }];
         },
         removeFromCart: (state, action) => {
             state.cart = state.cart.filter(item => item.id !== action.payload);
