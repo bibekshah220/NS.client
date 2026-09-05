@@ -76,7 +76,7 @@ const ProductDetails = ({ onOpenCart }) => {
     setIsAdding(true);
 
     const payload = {
-      id: product.id,
+      id: product._id || product.id,
       title: product.title,
       description: product.description,
       image: selectedImage || product.thumbnail,
